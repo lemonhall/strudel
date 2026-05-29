@@ -47,6 +47,7 @@ describe('Strudel lab scaffold', () => {
     expect(patterns).toContain('._punchcard(');
     expect(patterns).toContain('color(');
     expect(patterns).toContain('labels: 1');
+    expect(patterns).toContain('width: 1100');
   });
 
   test('keeps the empty Strudel custom element from creating a blank pane', () => {
@@ -65,5 +66,26 @@ describe('Strudel lab scaffold', () => {
     expect(main).toContain('play-groove');
     expect(main).toContain('evaluate?.()');
     expect(main).toContain('start?.()');
+  });
+
+  test('offers HDD-backed score controls through local API calls', () => {
+    const main = read('src/main.js');
+
+    expect(main).toContain('Save Score');
+    expect(main).toContain('Load Score');
+    expect(main).toContain('/api/scores');
+    expect(main).toContain('editor?.code');
+  });
+
+  test('registers Vite middleware for score files on disk', () => {
+    expect(existsSync(resolve(root, 'vite.config.js'))).toBe(true);
+
+    const config = read('vite.config.js');
+
+    expect(config).toContain("from './server/score-store.js'");
+    expect(config).toContain('/api/scores');
+    expect(config).toContain('saveScore');
+    expect(config).toContain('readScore');
+    expect(config).toContain('listScores');
   });
 });

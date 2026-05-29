@@ -20,4 +20,4 @@ stack(
     .delay(.125)
     .room(.6)
     .color("#e9b4ff")
-)._punchcard({ labels: 1, vertical: 0, cycles: 2, height: 170 })`;
+)._punchcard({ labels: 1, vertical: 0, cycles: 2, height: 170, width: 1100 })`;

@@ -34,6 +34,17 @@ button:hover {
   background: #f3dd89;
 }
 
+input,
+select {
+  width: 100%;
+  border: 1px solid rgba(236, 232, 221, 0.22);
+  border-radius: 6px;
+  padding: 0.62rem 0.7rem;
+  color: #ece8dd;
+  background: #171814;
+  font: inherit;
+}
+
 .shell {
   width: min(1480px, calc(100vw - 32px));
   min-height: 100vh;
@@ -108,10 +119,41 @@ strudel-editor {
   font-size: 1rem;
 }
 
-.notes p {
+.notes h3 {
+  margin: 18px 0 10px;
+  font-size: 0.95rem;
+}
+
+.notes p,
+.field span {
   margin: 0 0 16px;
   color: #b9b3a4;
   line-height: 1.5;
+}
+
+.field {
+  display: block;
+  margin-bottom: 14px;
+}
+
+.field span {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.library-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.status {
+  min-height: 1.5em;
+  margin-top: 12px;
+  font-size: 0.9rem;
 }
 
 pre {
