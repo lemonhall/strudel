@@ -1,5 +1,5 @@
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 import { afterEach, describe, expect, test } from 'vitest';
 import { createScoreStore } from '../server/score-store.js';
@@ -60,5 +60,22 @@ describe('score store', () => {
       }),
     );
     await expect(store.readScore('../package')).rejects.toThrow('Invalid score slug');
+  });
+
+  test('ships a diverse HDD-backed starter score library', async () => {
+    const store = createScoreStore({ rootDir: resolve(import.meta.dirname, '..') });
+    const scores = await store.listScores();
+
+    expect(scores.length).toBeGreaterThanOrEqual(7);
+    expect(scores.map((score) => score.slug)).toEqual(
+      expect.arrayContaining([
+        'ambient-glass-drift',
+        'chiptune-pocket-boss',
+        'lofi-rain-keys',
+        'neon-trap-steps',
+        'warehouse-techno-loop',
+        'xian-latin-funk',
+      ]),
+    );
   });
 });
