@@ -32,12 +32,29 @@ describe('Strudel lab scaffold', () => {
     expect(patterns).toContain('bass');
   });
 
-  test('enables a background visualizer for the output pane', () => {
+  test('does not enable Strudel global canvas visualizers', () => {
     const patterns = read('src/patterns.js');
 
-    expect(patterns).toContain('.punchcard(');
+    expect(patterns).not.toContain('.punchcard(');
+    expect(patterns).not.toContain('.pianoroll(');
+    expect(patterns).not.toContain('.spiral(');
+    expect(patterns).not.toContain('.scope(');
+  });
+
+  test('uses an inline Strudel visualizer inside the editor', () => {
+    const patterns = read('src/patterns.js');
+
+    expect(patterns).toContain('._punchcard(');
     expect(patterns).toContain('color(');
     expect(patterns).toContain('labels: 1');
+  });
+
+  test('keeps the empty Strudel custom element from creating a blank pane', () => {
+    const css = read('src/styles.css');
+
+    expect(css).toContain('strudel-editor {');
+    expect(css).toContain('display: none;');
+    expect(css).toContain('#editor-host > div');
   });
 
   test('offers obvious playback controls and renders pattern text safely', () => {

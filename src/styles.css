@@ -86,9 +86,12 @@ h1 {
 }
 
 strudel-editor {
-  display: block;
-  width: 100%;
-  height: 72vh;
+  display: none;
+}
+
+#editor-host > div {
+  min-height: 72vh;
+  background: #0c0d0b;
 }
 
 .notes {
@@ -139,7 +142,7 @@ code {
   }
 
   #editor-host,
-  strudel-editor,
+  #editor-host > div,
   .notes {
     min-height: 58vh;
   }
